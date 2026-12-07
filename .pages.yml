@@ -1,0 +1,46 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, desc]
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options:
+          time: true
+        default: $CURRENT_DATE
+      - name: draft
+        label: 草稿（勾选后不发布）
+        type: boolean
+        default: false
+      - name: postFormat
+        label: 卡片样式
+        type: select
+        options:
+          values:
+            - value: ""
+              label: 标准
+            - value: chat
+              label: 心情
+            - value: image
+              label: 大图
+      - name: image
+        label: 封面图
+        type: image
+      - name: body
+        label: 正文
+        type: rich-text

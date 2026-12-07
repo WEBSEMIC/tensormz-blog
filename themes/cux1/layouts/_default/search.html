@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="right_box">
+	<div class="single_info_box">
+		<h1 class="single_title" id="search-title">搜索</h1>
+		<div class="single_info cat_info">
+			<form id="search-form" class="search-form" role="search" action="{{ .RelPermalink }}">
+				<input type="search" name="q" placeholder="输入关键词，回车搜索…" autocomplete="off" aria-label="搜索">
+			</form>
+		</div>
+	</div>
+	<div class="posts-loop" id="search-results"></div>
+	<p class="search-empty" id="search-empty" style="display:none">没有找到相关内容，换个词试试。</p>
+</div>
+{{ end }}

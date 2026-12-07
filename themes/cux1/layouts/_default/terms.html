@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="right_box">
+	<div class="single_info_box">
+		<h1 class="single_title">{{ .Title }}</h1>
+		<div class="single_info cat_info">
+			<p>{{ .Description }}</p>
+		</div>
+	</div>
+	<ul class="term-list">
+		{{- range .Pages }}
+		<li>
+			<a href="{{ .RelPermalink }}">
+				<span class="term-name">{{ .LinkTitle }}</span>
+				<small class="term-count">{{ len .Pages }}</small>
+			</a>
+		</li>
+		{{- end }}
+	</ul>
+</div>
+{{ end }}

@@ -1,0 +1,81 @@
+baseURL = "https://tensormz.pages.dev/"
+title = "我的博客"
+theme = "cux1"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+
+[languages]
+  [languages.zh]
+    locale = "zh-CN"
+    label = "简体中文"
+    weight = 1
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  authorName = "我的博客"
+  authorBio = "记录与思考。"
+  authorLocation = "中国"
+  avatar = "/images/avatar.svg"
+  indexBg = "/images/bg.svg"
+  defaultThumb = "/images/nopic.svg"
+  layout = "v2"
+  beian = ""
+  webfont = false
+
+  seoTitle = "我的博客"
+  seoDescription = "记录与思考。"
+  seoKeywords = "博客,Hugo"
+
+  [params.giscus]
+    enable = false
+    repo = ""
+    repoId = ""
+    category = "Comments"
+    categoryId = ""
+    mapping = "pathname"
+    reactionsEnabled = 1
+    inputPosition = "bottom"
+    theme = "light"
+    lang = "zh-CN"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    style = "monokai"
+    lineNos = "table"
+    tabWidth = 2
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[menu]
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    name = "搜索"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 50

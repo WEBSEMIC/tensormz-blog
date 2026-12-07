@@ -1,0 +1,16 @@
+{{- $pages := where site.RegularPages "Type" "ne" "search" -}}
+{{- $out := slice -}}
+{{- range $pages -}}
+  {{- $cats := slice -}}
+  {{- range .GetTerms "categories" }}{{ $cats = $cats | append .LinkTitle }}{{ end -}}
+  {{- $out = $out | append (dict
+      "title" .Title
+      "permalink" .RelPermalink
+      "date" (.Date.Format "2006-01-02")
+      "summary" (.Summary | plainify | htmlUnescape | chomp | truncate 150 "")
+      "thumb" (partial "func/thumb.html" . | relURL)
+      "categories" $cats
+      "content" (.Plain | truncate 2000 "")
+  ) -}}
+{{- end -}}
+{{- $out | jsonify -}}

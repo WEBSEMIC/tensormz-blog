@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $pages := .Pages -}}
+{{- if eq .Kind "section" }}{{ $pages = .RegularPagesRecursive }}{{ end -}}
+{{- $pag := .Paginate $pages -}}
+<div class="right_box">
+	<div class="single_info_box">
+		<h1 class="single_title">{{ .Title }}</h1>
+		<div class="single_info cat_info">
+			<p>{{ .Description }}</p>
+		</div>
+	</div>
+	<div class="posts-loop">
+		{{- range $pag.Pages }}
+		{{- partial "card.html" . }}
+		{{- end }}
+	</div>
+	{{- with $pag.Next }}
+	<div class="post-read-more">
+		<a href="{{ .URL }}" rel="nofollow">加载更多</a>
+	</div>
+	{{- end }}
+</div>
+{{ end }}

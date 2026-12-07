@@ -1,0 +1,23 @@
+name = "C.U.X.1"
+license = "MIT"
+licenselink = "https://opensource.org/licenses/MIT"
+description = "Hugo 版 C.U.X.1 —— 左侧满屏背景图 + 右侧文字流的极简个人博客主题（逆向移植自 WordPress 主题 C.U.X.1 v1.1.3）"
+homepage = "https://www.2zzt.com"
+
+[author]
+  name = "Crazy uncle / HUiTHEME"
+  homepage = "https://www.huitheme.com"
+
+[original]
+  author = "Crazy uncle"
+  homepage = "http://www.2zzt.com"
+  repo = "WordPress theme C.U.X.1 v1.1.3"
+
+# 兼容的 Hugo 最低版本
+min_version = "0.146.0"
+
+[features]
+  # 左侧背景图 + 右侧内容双栏；v1/v2/v3 三档比例
+  # 首页「名片」、三种文章卡片（标准 / 心情 / 大图）
+  # 首页 JSON 搜索、分页加载更多（无刷新追加）
+  # Giscus 评论、Chroma 代码高亮（monokai）

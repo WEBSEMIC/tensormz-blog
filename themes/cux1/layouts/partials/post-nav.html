@@ -1,0 +1,28 @@
+{{- $prev := .NextInSection -}}
+{{- $next := .PrevInSection -}}
+{{- if or $prev $next }}
+<div class="next_prev_posts">
+	{{- with $prev }}
+	{{- $bg := partial "func/thumb.html" . }}
+	<div class="nav_previous prev_next_box" style="width:{{ if $next }}50%{{ else }}100%{{ end }}">
+		<a href="{{ .RelPermalink }}" title="{{ .Title }}" rel="prev"{{ with $bg }} style="background-image: url('{{ . | relURL }}');"{{ end }}>
+		<div class="prev_next_info">
+			<small>上一篇</small>
+			<p>{{ .Title }}</p>
+		</div>
+		</a>
+	</div>
+	{{- end }}
+	{{- with $next }}
+	{{- $bg := partial "func/thumb.html" . }}
+	<div class="nav_next prev_next_box" style="width:{{ if $prev }}50%{{ else }}100%{{ end }}">
+		<a href="{{ .RelPermalink }}" title="{{ .Title }}" rel="next"{{ with $bg }} style="background-image: url('{{ . | relURL }}');"{{ end }}>
+		<div class="prev_next_info">
+			<small>下一篇</small>
+			<p>{{ .Title }}</p>
+		</div>
+		</a>
+	</div>
+	{{- end }}
+</div>
+{{- end }}

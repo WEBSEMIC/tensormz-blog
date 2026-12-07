@@ -1,0 +1,13 @@
+<footer class="right_foot">
+	<div class="right_f_l">
+		<p>
+			<span>©</span>
+			<span>{{ or site.Params.authorName site.Title }}</span>
+			<span>All Rights Reserved</span>
+			{{- with site.Params.beian }}
+			<span><a href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank">{{ . }}</a></span>
+			{{- end }}
+		</p>
+	</div>
+	<div class="right_f_r">Theme by <a href="https://gohugo.io" target="_blank" title="Hugo">Hugo</a>. Design by <a href="https://www.huitheme.com" target="_blank" title="WordPress">HUiTHEME</a></div>
+</footer>

@@ -1,0 +1,15 @@
+{{- /* 左侧满屏背景图：
+   文章/独立页 → 该页图片（front matter image / 页面资源 / 正文首图 / 默认图）
+   列表 / 分类 / 标签 / 搜索 / 404 / 首页 → 页面指定图 → 站点背景图 indexBg → 默认图
+*/ -}}
+{{- $bg := "" -}}
+{{- if .IsPage -}}
+  {{- $bg = partial "func/thumb.html" . -}}
+{{- else -}}
+  {{- $bg = .Params.image | default site.Params.indexBg | default site.Params.defaultThumb -}}
+{{- end -}}
+{{- if $bg }}
+<section class="left" style="background-image: url('{{ $bg | relURL }}');"></section>
+{{- else }}
+<section class="left"></section>
+{{- end }}

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="right_box">
+	<div class="single_info_box">
+		<h1 class="single_title">{{ .Title }}</h1>
+		{{- partial "post-meta.html" . }}
+	</div>
+	<div class="wznrys">
+		{{ .Content }}
+	</div>
+
+	{{- with .GetTerms "tags" }}
+	<div class="single_tag">
+		{{- range . }}<span>#</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+	</div>
+	{{- end }}
+
+	{{- partial "post-nav.html" . }}
+	{{- partial "comments.html" . }}
+</div>
+{{ end }}

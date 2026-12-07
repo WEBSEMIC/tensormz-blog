@@ -1,0 +1,21 @@
+{{- /* 缩略图/背景图取址：
+   1. front matter: image
+   2. 页面资源中的第一张图
+   3. front matter: images[0]
+   4. 正文中第一张 <img src>
+   5. site.Params.defaultThumb（原主题的「默认缩略图」）
+*/ -}}
+{{- $img := "" -}}
+{{- with .Params.image }}{{ $img = . }}{{ end -}}
+{{- if not $img -}}
+  {{- with .Resources.ByType "image" }}{{ $img = (index . 0).RelPermalink }}{{ end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- with .Params.images }}{{ $img = index . 0 }}{{ end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- $re := `(?i)<img[^>]+?src=["']([^"']+)["']` -}}
+  {{- with findRESubmatch $re .Content 1 }}{{ $img = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- if not $img }}{{ $img = site.Params.defaultThumb }}{{ end -}}
+{{- return $img -}}

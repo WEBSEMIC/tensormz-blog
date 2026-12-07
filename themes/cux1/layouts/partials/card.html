@@ -1,0 +1,50 @@
+{{- $fmt := or .Params.postFormat .Params.format "default" -}}
+{{- $title := .Title -}}
+{{- $thumb := partial "func/thumb.html" . -}}
+{{- $txt := .Summary | plainify | htmlUnescape | replaceRE `[\r\n\t]+` " " | replaceRE `\s{2,}` " " | chomp -}}
+
+{{- if eq $fmt "chat" }}
+{{- $avatar := or .Params.avatar site.Params.avatar site.Params.defaultThumb -}}
+<article class="single_loop single_chat post">
+	<div class="single_loop_info">
+		{{- with $avatar }}
+		<img class="avatar" src="{{ . | relURL }}" alt="{{ $title }}" width="100" height="100" loading="lazy">
+		{{- else }}
+		<div class="avatar avatar-ph"></div>
+		{{- end }}
+		<h2><a class="" href="{{ $.RelPermalink }}" title="{{ $title }}">{{ $title }}</a></h2>
+		{{ partial "post-meta.html" . }}
+		<p class="single_loop_txt">{{ $txt | truncate 150 "" }}<a class="single_loop_more" rel="nofollow" href="{{ $.RelPermalink }}" title="{{ $title }}">More...</a></p>
+	</div>
+</article>
+
+{{- else if eq $fmt "image" }}
+<article class="single_loop single_big post">
+	<div class="single_big_wrap">
+		<a class="single_loop_pic" href="{{ .RelPermalink }}" title="{{ $title }}">
+		{{- with $thumb }}
+		<img src="{{ . | relURL }}" alt="{{ $title }}" loading="lazy"/>
+		{{- end }}
+		</a>
+		<div class="single_loop_info">
+			<h2><a href="{{ .RelPermalink }}" title="{{ $title }}">{{ $title }}</a></h2>
+			{{ partial "post-meta.html" . }}
+			<p class="single_loop_txt">{{ $txt | truncate 300 "..." }}</p>
+		</div>
+	</div>
+</article>
+
+{{- else }}
+<article class="single_loop single_def post">
+	<a class="single_loop_pic" rel="nofollow" href="{{ .RelPermalink }}" title="{{ $title }}">
+	{{- with $thumb }}
+	<img src="{{ . | relURL }}" alt="{{ $title }}" loading="lazy"/>
+	{{- end }}
+	</a>
+	<div class="single_loop_info">
+		<h2><a class="" href="{{ .RelPermalink }}" title="{{ $title }}">{{ $title }}</a></h2>
+		{{ partial "post-meta.html" . }}
+		<p class="single_loop_txt">{{ $txt | truncate 150 "..." }}</p>
+	</div>
+</article>
+{{- end }}

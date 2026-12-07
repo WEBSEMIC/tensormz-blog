@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="dss_404">
+	<div class="container">
+		{{ partial "icons/404.svg" . }}
+		<h2>抱歉，您访问的页面出错了</h2>
+		<p>您可能输错了网址，或该网页已删除或不存在</p>
+		<a rel="nofollow" href="{{ site.Home.RelPermalink }}" title="返回主页" class="btn_404">返回主页</a>
+	</div>
+</div>
+{{ end }}

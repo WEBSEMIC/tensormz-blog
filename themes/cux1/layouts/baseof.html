@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ site.Params.htmlLang | default "zh-CN" }}">
+<head>
+{{- partial "head.html" . -}}
+</head>
+<body class="{{ with site.Params.layout }}ui-{{ . }}{{ else }}ui-v2{{ end }} kind-{{ .Kind }}{{ if eq .Kind "home" }} is-home{{ end }}">
+<div class="wrapper">
+	{{- partial "left.html" . }}
+	{{- if ne .Kind "home" }}
+	<div class="sidebar">
+		{{- partial "home-card.html" . }}
+	</div>
+	{{- end }}
+	<section class="right">
+		{{- if ne .Kind "home" }}
+		{{- partial "nav.html" . }}
+		{{- end }}
+		{{- block "main" . }}{{ end }}
+		{{- partial "footer.html" . }}
+	</section><!--right-->
+</div><!--wrapper-->
+{{- partial "scripts.html" . }}
+</body>
+</html>
