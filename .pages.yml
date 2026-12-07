@@ -2,15 +2,23 @@ media:
   input: static/images
   output: /images
 
+settings:
+  content:
+    merge: true
+
 content:
   - name: posts
     label: 文章
     type: collection
     path: content/posts
+    filename: "{primary}.md"
     view:
       fields: [title, date, draft]
       primary: title
-      sort: [date, desc]
+      sort: [title, date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: 标题
@@ -19,20 +27,19 @@ content:
       - name: date
         label: 发布时间
         type: date
-        required: true
         options:
           time: true
-        default: $CURRENT_DATE
       - name: draft
-        label: 草稿（勾选后不发布）
+        label: 存为草稿（勾选后不发布）
         type: boolean
         default: false
       - name: postFormat
         label: 卡片样式
         type: select
+        default: default
         options:
           values:
-            - value: ""
+            - value: default
               label: 标准
             - value: chat
               label: 心情
@@ -41,9 +48,19 @@ content:
       - name: image
         label: 封面图
         type: image
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
       - name: body
         label: 正文
         type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
 
   - name: about
     label: 关于页
@@ -62,7 +79,6 @@ content:
     label: 站点设置
     type: file
     path: hugo.toml
-    format: toml
     fields:
       - name: title
         label: 站点名称
