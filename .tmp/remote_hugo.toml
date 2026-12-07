@@ -1,0 +1,82 @@
+baseURL = "https://tensormz.pages.dev/"
+theme = "cux1"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+title = "天才在左，所以我在右"
+
+[languages.zh]
+locale = "zh-CN"
+label = "简体中文"
+weight = 1
+
+[pagination]
+pagerSize = 10
+
+[taxonomies]
+category = "categories"
+tag = "tags"
+
+[outputs]
+home = [ "HTML", "RSS", "JSON" ]
+
+[markup.highlight]
+noClasses = false
+style = "monokai"
+lineNos = "table"
+tabWidth = 2
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[[menu.main]]
+name = "Home"
+url = "/"
+weight = 10
+
+[[menu.main]]
+name = "Collect"
+url = "/posts/"
+weight = 20
+
+[[menu.main]]
+name = "Note"
+url = "/posts/"
+weight = 30
+
+[[menu.main]]
+name = "Chat"
+url = "/chat/"
+weight = 40
+
+[[menu.main]]
+name = "About"
+url = "/about/"
+weight = 50
+
+[params]
+defaultThumb = "/images/nopic.svg"
+beian = ""
+webfont = false
+seoTitle = "我的博客"
+seoDescription = "记录与思考。"
+seoKeywords = "博客,Hugo"
+authorName = "记录与思考"
+authorBio = "天才在左，所有我在右"
+authorLocation = "中国•上海"
+avatar = "/images/微信图片_20261207104440_2_178.jpg"
+indexBg = "/images/bg.svg"
+layout = "v2"
+
+[params.giscus]
+enable = true
+repo = "WEBSEMIC/tensormz-blog"
+repoId = "R_kgDOWJkhHQ"
+category = "Announcements"
+categoryId = "DIC_kwDOWJkhHc4DM23b"
+mapping = "pathname"
+reactionsEnabled = 1
+inputPosition = "bottom"
+theme = "light"
+lang = "zh-CN"

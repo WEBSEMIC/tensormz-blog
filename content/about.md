@@ -1,7 +1,7 @@
 ---
 title: About
 draft: false
-image: /images/bg.svg
+image: /images/pages/city.jpg
 comments: false
 ---
 

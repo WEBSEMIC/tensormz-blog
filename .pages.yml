@@ -75,6 +75,9 @@ content:
         label: 页面标题
         type: string
         required: true
+      - name: image
+        label: 页面配图
+        type: image
       - name: body
         label: 内容
         type: rich-text
@@ -88,6 +91,53 @@ content:
         label: 页面标题
         type: string
         required: true
+      - name: image
+        label: 页面配图
+        type: image
+      - name: comments
+        label: 允许评论
+        type: boolean
+      - name: body
+        label: 内容
+        type: rich-text
+
+  - name: collect
+    label: Collect 页
+    type: file
+    path: content/collect.md
+    fields:
+      - name: title
+        label: 页面标题
+        type: string
+        required: true
+      - name: description
+        label: 副标题
+        type: string
+      - name: image
+        label: 页面配图
+        type: image
+      - name: comments
+        label: 允许评论
+        type: boolean
+      - name: body
+        label: 内容
+        type: rich-text
+
+  - name: note
+    label: Note 页
+    type: file
+    path: content/note.md
+    fields:
+      - name: title
+        label: 页面标题
+        type: string
+        required: true
+      - name: description
+        label: 副标题
+        type: string
+      - name: image
+        label: 页面配图
+        type: image
       - name: comments
         label: 允许评论
         type: boolean

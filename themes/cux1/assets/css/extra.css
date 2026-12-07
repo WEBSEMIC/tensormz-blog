@@ -257,3 +257,60 @@ body.ui-v3 .right_foot { background: none !important; }
 .nav_ico svg.ham:focus,
 .nav_ico svg.ham:focus-visible,
 .nav_ico svg.ham:active { outline: none !important; box-shadow: none !important; }
+
+/* ---------- 14. 原生评论（无需登录，Cloudflare D1 存储） ---------- */
+#comments { margin-top: 70px; }
+#comments .comments-title {
+	display: flex; align-items: center;
+	border-bottom: 2px solid #eaeaea;
+	padding-bottom: 10px; margin-bottom: 26px;
+	font-size: 22px; font-weight: bold;
+}
+#comments .comments-title svg { width: 26px; height: 26px; margin-right: 8px; color: #cb3737; flex: 0 0 auto; }
+#comments .cmt-count { font-size: 14px; font-weight: normal; color: #a7a7a7; margin-left: 4px; }
+
+#comments .cmt-list { list-style: none; margin: 0 0 40px; padding: 0; }
+#comments .cmt-empty { color: #a7a7a7; font-size: 13px; padding: 6px 0 30px; }
+#comments .cmt-item { padding: 0 0 22px; margin-bottom: 22px; border-bottom: 1px solid #f2f2f2; }
+#comments .cmt-head { display: flex; align-items: center; margin-bottom: 10px; }
+#comments .cmt-avatar {
+	width: 38px; height: 38px; flex: 0 0 38px;
+	border-radius: 50%; background: #2b2b2b; color: #fff;
+	display: flex; align-items: center; justify-content: center;
+	font-size: 15px; font-weight: bold; letter-spacing: 0;
+}
+#comments .cmt-meta { display: flex; flex-direction: column; margin-left: 12px; line-height: 1.4; }
+#comments .cmt-name { font-size: 13px; color: #222; font-weight: bold; }
+#comments .cmt-time { font-size: 12px; color: #a7a7a7; }
+#comments .cmt-body { padding-left: 50px; }
+#comments .cmt-body p { margin: 0 0 6px; font-size: 13px; line-height: 24px; color: #333; word-break: break-word; }
+#comments .cmt-body p:last-child { margin-bottom: 0; }
+
+#comments .cmt-form { margin-top: 10px; }
+#comments .cmt-field { margin: 0 0 12px; }
+#comments .cmt-form input[type="text"],
+#comments .cmt-form textarea {
+	width: 100%; display: block;
+	background: #f4f4f4; border: 1px solid #f4f4f4; border-radius: 2px;
+	padding: 10px 12px; font-size: 13px; color: #333;
+	transition: background .2s ease, border-color .2s ease;
+}
+#comments .cmt-form input[type="text"]:focus,
+#comments .cmt-form textarea:focus { background: #fff; border-color: #d5d5d5; outline: none; }
+#comments .cmt-form textarea { resize: vertical; line-height: 22px; min-height: 110px; }
+#comments .cmt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#comments .cmt-foot { display: flex; align-items: center; justify-content: space-between; }
+#comments .cmt-tip { font-size: 12px; color: #a7a7a7; }
+#comments .cmt-tip.is-bad { color: #cb3737; }
+#comments .cmt-foot button {
+	width: 130px; padding: 9px 0;
+	background: none; border: 1px solid #ccc; border-radius: 2px;
+	font-size: 13px; color: #333; cursor: pointer;
+	transition: all .2s ease;
+}
+#comments .cmt-foot button:hover { background: #000; border-color: #000; color: #fff; }
+#comments .cmt-foot button[disabled] { opacity: .55; cursor: default; }
+@media (max-width: 768px) {
+	#comments .cmt-body { padding-left: 0; }
+	#comments .cmt-foot button { width: 110px; }
+}

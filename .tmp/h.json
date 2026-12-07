@@ -1,0 +1,18 @@
+{
+  "name": "hugo.toml",
+  "path": "hugo.toml",
+  "sha": "ef66d35d3fbcbe0e63fc5e64a0c3c137283ce653",
+  "size": 1413,
+  "url": "https://api.github.com/repos/WEBSEMIC/tensormz-blog/contents/hugo.toml?ref=main",
+  "html_url": "https://github.com/WEBSEMIC/tensormz-blog/blob/main/hugo.toml",
+  "git_url": "https://api.github.com/repos/WEBSEMIC/tensormz-blog/git/blobs/ef66d35d3fbcbe0e63fc5e64a0c3c137283ce653",
+  "download_url": "https://raw.githubusercontent.com/WEBSEMIC/tensormz-blog/main/hugo.toml",
+  "type": "file",
+  "content": "YmFzZVVSTCA9ICJodHRwczovL3RlbnNvcm16LnBhZ2VzLmRldi8iCnRoZW1l\nID0gImN1eDEiCmRlZmF1bHRDb250ZW50TGFuZ3VhZ2UgPSAiemgiCmhhc0NK\nS0xhbmd1YWdlID0gdHJ1ZQplbmFibGVSb2JvdHNUWFQgPSB0cnVlCmVuYWJs\nZUVtb2ppID0gdHJ1ZQp0aXRsZSA9ICLlpKnmiY3lnKjlt6bvvIzmiYDku6Xm\niJHlnKjlj7MiCgpbbGFuZ3VhZ2VzLnpoXQpsb2NhbGUgPSAiemgtQ04iCmxh\nYmVsID0gIueugOS9k+S4reaWhyIKd2VpZ2h0ID0gMQoKW3BhZ2luYXRpb25d\nCnBhZ2VyU2l6ZSA9IDEwCgpbdGF4b25vbWllc10KY2F0ZWdvcnkgPSAiY2F0\nZWdvcmllcyIKdGFnID0gInRhZ3MiCgpbb3V0cHV0c10KaG9tZSA9IFsgIkhU\nTUwiLCAiUlNTIiwgIkpTT04iIF0KClttYXJrdXAuaGlnaGxpZ2h0XQpub0Ns\nYXNzZXMgPSBmYWxzZQpzdHlsZSA9ICJtb25va2FpIgpsaW5lTm9zID0gInRh\nYmxlIgp0YWJXaWR0aCA9IDIKClttYXJrdXAuZ29sZG1hcmsucmVuZGVyZXJd\nCnVuc2FmZSA9IHRydWUKCltbbWVudS5tYWluXV0KbmFtZSA9ICJIb21lIgp1\ncmwgPSAiLyIKd2VpZ2h0ID0gMTAKCltbbWVudS5tYWluXV0KbmFtZSA9ICJD\nb2xsZWN0Igp1cmwgPSAiL3Bvc3RzLyIKd2VpZ2h0ID0gMjAKCltbbWVudS5t\nYWluXV0KbmFtZSA9ICJOb3RlIgp1cmwgPSAiL3Bvc3RzLyIKd2VpZ2h0ID0g\nMzAKCltbbWVudS5tYWluXV0KbmFtZSA9ICJDaGF0Igp1cmwgPSAiL2NoYXQv\nIgp3ZWlnaHQgPSA0MAoKW1ttZW51Lm1haW5dXQpuYW1lID0gIkFib3V0Igp1\ncmwgPSAiL2Fib3V0LyIKd2VpZ2h0ID0gNTAKCltwYXJhbXNdCmRlZmF1bHRU\naHVtYiA9ICIvaW1hZ2VzL25vcGljLnN2ZyIKYmVpYW4gPSAiIgp3ZWJmb250\nID0gZmFsc2UKc2VvVGl0bGUgPSAi5oiR55qE5Y2a5a6iIgpzZW9EZXNjcmlw\ndGlvbiA9ICLorrDlvZXkuI7mgJ3ogIPjgIIiCnNlb0tleXdvcmRzID0gIuWN\nmuWuoixIdWdvIgphdXRob3JOYW1lID0gIuiusOW9leS4juaAneiAgyIKYXV0\naG9yQmlvID0gIuWkqeaJjeWcqOW3pu+8jOaJgOacieaIkeWcqOWPsyIKYXV0\naG9yTG9jYXRpb24gPSAi5Lit5Zu94oCi5LiK5rW3IgphdmF0YXIgPSAiL2lt\nYWdlcy/lvq7kv6Hlm77niYdfMjAyNjEyMDcxMDQ0NDBfMl8xNzguanBnIgpp\nbmRleEJnID0gIi9pbWFnZXMvYmcuc3ZnIgpsYXlvdXQgPSAidjIiCgpbcGFy\nYW1zLmdpc2N1c10KZW5hYmxlID0gdHJ1ZQpyZXBvID0gIldFQlNFTUlDL3Rl\nbnNvcm16LWJsb2ciCnJlcG9JZCA9ICJSX2tnRE9XSmtoSFEiCmNhdGVnb3J5\nID0gIkFubm91bmNlbWVudHMiCmNhdGVnb3J5SWQgPSAiRElDX2t3RE9XSmto\nSGM0RE0yM2IiCm1hcHBpbmcgPSAicGF0aG5hbWUiCnJlYWN0aW9uc0VuYWJs\nZWQgPSAxCmlucHV0UG9zaXRpb24gPSAiYm90dG9tIgp0aGVtZSA9ICJsaWdo\ndCIKbGFuZyA9ICJ6aC1DTiIK\n",
+  "encoding": "base64",
+  "_links": {
+    "self": "https://api.github.com/repos/WEBSEMIC/tensormz-blog/contents/hugo.toml?ref=main",
+    "git": "https://api.github.com/repos/WEBSEMIC/tensormz-blog/git/blobs/ef66d35d3fbcbe0e63fc5e64a0c3c137283ce653",
+    "html": "https://github.com/WEBSEMIC/tensormz-blog/blob/main/hugo.toml"
+  }
+}

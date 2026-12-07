@@ -37,12 +37,12 @@ weight = 10
 
 [[menu.main]]
 name = "Collect"
-url = "/posts/"
+url = "/collect/"
 weight = 20
 
 [[menu.main]]
 name = "Note"
-url = "/posts/"
+url = "/note/"
 weight = 30
 
 [[menu.main]]
@@ -66,17 +66,5 @@ authorName = "记录与思考"
 authorBio = "天才在左，所有我在右"
 authorLocation = "中国•上海"
 avatar = "/images/微信图片_20261207104440_2_178.jpg"
-indexBg = "/images/bg.svg"
+indexBg = "/images/pages/city-night.jpg"
 layout = "v2"
-
-[params.giscus]
-enable = true
-repo = "WEBSEMIC/tensormz-blog"
-repoId = "R_kgDOWJkhHQ"
-category = "Announcements"
-categoryId = "DIC_kwDOWJkhHc4DM23b"
-mapping = "pathname"
-reactionsEnabled = 1
-inputPosition = "bottom"
-theme = "light"
-lang = "zh-CN"

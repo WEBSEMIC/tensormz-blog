@@ -1,25 +1,143 @@
-{{- $g := site.Params.giscus -}}
-{{- if and $g $g.enable .Params.comments }}
-<div id="comments" class="comments-area">
+{{- if .Params.comments }}
+{{- $api := "/api/comments" | relURL }}
+<div id="comments" class="comments-area" data-page="{{ .RelPermalink }}" data-api="{{ $api }}">
 	<h3 class="comments-title">
-		<svg t="1576808176091" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="https://www.w3.org/2000/svg" p-id="16246"><path d="M696.3 854.6c16.2 14.2 41.6 2.7 41.6-18.9V715.3h125.5c41.6 0 75.3-33.7 75.3-75.3V355.1H374c-41.6 0-75.3 33.7-75.3 75.3v284.9h238.4l159.2 139.3z" fill="#F4C708" p-id="16247"></path><path d="M712.6 882.2c-11 0-21.7-3.9-30.4-11.6l-153.1-134H160.6c-53.3 0-96.6-43.4-96.6-96.6V238.4c0-53.3 43.4-96.6 96.6-96.6h702.8c53.3 0 96.6 43.4 96.6 96.6V640c0 53.3-43.4 96.6-96.6 96.6H759.2v99c0 18.5-10.4 34.6-27.3 42.3-6.2 2.9-12.8 4.3-19.3 4.3z m-552-697.7c-29.8 0-54 24.2-54 54V640c0 29.8 24.2 54 54 54h376.5c5.2 0 10.2 1.9 14 5.3l159.2 139.3c0.5 0.4 1.8 1.7 4 0.6 2.2-1 2.2-2.8 2.2-3.4V715.3c0-11.8 9.5-21.3 21.3-21.3h125.5c29.8 0 54-24.2 54-54V238.4c0-29.8-24.2-54-54-54H160.6z" fill="#111111" p-id="16248"></path><path d="M499.5 426.7m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#111111" p-id="16249"></path><path d="M742.9 426.7m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#111111" p-id="16250"></path><path d="M277.3 426.7m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#111111" p-id="16251"></path></svg>
-		评论
+		<svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M712.6 882.2c-11 0-21.7-3.9-30.4-11.6l-153.1-134H160.6c-53.3 0-96.6-43.4-96.6-96.6V238.4c0-53.3 43.4-96.6 96.6-96.6h702.8c53.3 0 96.6 43.4 96.6 96.6V640c0 53.3-43.4 96.6-96.6 96.6H759.2v99c0 18.5-10.4 34.6-27.3 42.3-6.2 2.9-12.8 4.3-19.3 4.3z m-552-697.7c-29.8 0-54 24.2-54 54V640c0 29.8 24.2 54 54 54h376.5c5.2 0 10.2 1.9 14 5.3l159.2 139.3c0.5 0.4 1.8 1.7 4 0.6 2.2-1 2.2-2.8 2.2-3.4V715.3c0-11.8 9.5-21.3 21.3-21.3h125.5c29.8 0 54-24.2 54-54V238.4c0-29.8-24.2-54-54-54H160.6z" fill="currentColor"></path></svg>
+		评论<span class="cmt-count" id="cmt-count"></span>
 	</h3>
-	<script src="https://giscus.app/client.js"
-		data-repo="{{ $g.repo }}"
-		data-repo-id="{{ $g.repoId }}"
-		data-category="{{ $g.category | default "Comments" }}"
-		data-category-id="{{ $g.categoryId }}"
-		data-mapping="{{ $g.mapping | default "pathname" }}"
-		data-strict="0"
-		data-reactions-enabled="{{ $g.reactionsEnabled | default 1 }}"
-		data-emit-metadata="0"
-		data-input-position="{{ $g.inputPosition | default "bottom" }}"
-		data-theme="{{ $g.theme | default "light" }}"
-		data-lang="{{ $g.lang | default "zh-CN" }}"
-		data-loading="lazy"
-		crossorigin="anonymous"
-		async>
-	</script>
+
+	<ul class="cmt-list" id="cmt-list"><li class="cmt-empty">加载中…</li></ul>
+
+	<form class="cmt-form" id="cmt-form" novalidate>
+		<p class="cmt-field"><input id="cmt-name" type="text" maxlength="24" placeholder="昵称（必填，随便起）" required></p>
+		<p class="cmt-field"><textarea id="cmt-body" maxlength="1200" rows="5" placeholder="说点什么…（支持换行）" required></textarea></p>
+		<input id="cmt-hp" class="cmt-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+		<div class="cmt-foot">
+			<span class="cmt-tip" id="cmt-tip">无需注册登录，填个昵称就能发</span>
+			<button type="submit" id="cmt-submit">发表评论</button>
+		</div>
+	</form>
 </div>
+<script>
+(function () {
+	var root = document.getElementById('comments');
+	if (!root) return;
+	var api = root.getAttribute('data-api');
+	var page = root.getAttribute('data-page');
+	var list = document.getElementById('cmt-list');
+	var count = document.getElementById('cmt-count');
+	var form = document.getElementById('cmt-form');
+	var nameEl = document.getElementById('cmt-name');
+	var bodyEl = document.getElementById('cmt-body');
+	var hpEl = document.getElementById('cmt-hp');
+	var tip = document.getElementById('cmt-tip');
+	var submit = document.getElementById('cmt-submit');
+
+	function setTip(text, bad) {
+		tip.textContent = text;
+		tip.className = 'cmt-tip' + (bad ? ' is-bad' : '');
+	}
+
+	function timeText(iso) {
+		var d = new Date(iso);
+		if (isNaN(d.getTime())) return '';
+		function p(n) { return n < 10 ? '0' + n : '' + n; }
+		return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+	}
+
+	function item(c) {
+		var li = document.createElement('li');
+		li.className = 'cmt-item';
+
+		var head = document.createElement('div');
+		head.className = 'cmt-head';
+
+		var av = document.createElement('span');
+		av.className = 'cmt-avatar';
+		av.textContent = (c.name || '?').trim().charAt(0).toUpperCase();
+
+		var meta = document.createElement('span');
+		meta.className = 'cmt-meta';
+		var nm = document.createElement('b');
+		nm.className = 'cmt-name';
+		nm.textContent = c.name;
+		var tm = document.createElement('time');
+		tm.className = 'cmt-time';
+		tm.textContent = timeText(c.time);
+		meta.appendChild(nm);
+		meta.appendChild(tm);
+
+		head.appendChild(av);
+		head.appendChild(meta);
+
+		var body = document.createElement('div');
+		body.className = 'cmt-body';
+		(c.body || '').split(/\n+/).forEach(function (line) {
+			var p = document.createElement('p');
+			p.textContent = line;
+			body.appendChild(p);
+		});
+
+		li.appendChild(head);
+		li.appendChild(body);
+		return li;
+	}
+
+	function render(items) {
+		list.textContent = '';
+		count.textContent = items.length ? '（' + items.length + '）' : '';
+		if (!items.length) {
+			var li = document.createElement('li');
+			li.className = 'cmt-empty';
+			li.textContent = '还没有评论，来说第一句。';
+			list.appendChild(li);
+			return;
+		}
+		items.forEach(function (c) { list.appendChild(item(c)); });
+	}
+
+	function load() {
+		fetch(api + '?page=' + encodeURIComponent(page), { headers: { accept: 'application/json' } })
+			.then(function (r) { return r.json(); })
+			.then(function (d) { render(d && d.ok ? d.comments : []); })
+			.catch(function () { render([]); });
+	}
+
+	form.addEventListener('submit', function (e) {
+		e.preventDefault();
+		var name = nameEl.value.trim();
+		var body = bodyEl.value.trim();
+		if (!name) { setTip('先填个昵称', true); nameEl.focus(); return; }
+		if (body.length < 2) { setTip('评论太短了', true); bodyEl.focus(); return; }
+
+		submit.disabled = true;
+		setTip('正在提交…', false);
+
+		fetch(api + '?page=' + encodeURIComponent(page), {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ name: name, body: body, hp: hpEl.value })
+		}).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); })
+			.then(function (res) {
+				if (res.d && res.d.ok) {
+					bodyEl.value = '';
+					setTip('已发表，谢谢留言', false);
+					try { localStorage.setItem('cmt_name', name); } catch (err) {}
+					load();
+				} else {
+					setTip((res.d && res.d.error) || '提交失败，稍后再试', true);
+				}
+			})
+			.catch(function () { setTip('网络异常，稍后再试', true); })
+			.then(function () { submit.disabled = false; });
+	});
+
+	try {
+		var saved = localStorage.getItem('cmt_name');
+		if (saved) nameEl.value = saved;
+	} catch (err) {}
+
+	load();
+})();
+</script>
 {{- end }}
