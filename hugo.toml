@@ -4,7 +4,7 @@ defaultContentLanguage = "zh"
 hasCJKLanguage = true
 enableRobotsTXT = true
 enableEmoji = true
-title = "天才在左，所有我在右"
+title = "天才在左，所以我在右"
 
 [languages.zh]
 locale = "zh-CN"
