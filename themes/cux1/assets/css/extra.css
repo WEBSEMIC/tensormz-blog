@@ -250,3 +250,10 @@ body.ui-v3 .right_foot { background: none !important; }
 	body[class*="ui-"] .right_foot { background: #f5f5f5 !important; }
 	.single_def .single_loop_pic { aspect-ratio: 400 / 280; }
 }
+
+/* ---------- 13. 汉堡按钮：去掉点击时出现的黑色聚焦框 ---------- */
+.nav_ico { -webkit-tap-highlight-color: transparent; }
+.nav_ico svg.ham,
+.nav_ico svg.ham:focus,
+.nav_ico svg.ham:focus-visible,
+.nav_ico svg.ham:active { outline: none !important; box-shadow: none !important; }

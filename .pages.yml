@@ -56,6 +56,10 @@ content:
         label: 分类
         type: string
         list: true
+      - name: comments
+        label: 允许评论
+        type: boolean
+        default: false
       - name: body
         label: 正文
         type: rich-text
@@ -71,6 +75,22 @@ content:
         label: 页面标题
         type: string
         required: true
+      - name: body
+        label: 内容
+        type: rich-text
+
+  - name: chat
+    label: Chat 页
+    type: file
+    path: content/chat.md
+    fields:
+      - name: title
+        label: 页面标题
+        type: string
+        required: true
+      - name: comments
+        label: 允许评论
+        type: boolean
       - name: body
         label: 内容
         type: rich-text

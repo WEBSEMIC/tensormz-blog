@@ -31,27 +31,27 @@ tabWidth = 2
 unsafe = true
 
 [[menu.main]]
-name = "文章"
-url = "/posts/"
+name = "Home"
+url = "/"
 weight = 10
 
 [[menu.main]]
-name = "分类"
-url = "/categories/"
+name = "Collect"
+url = "/posts/"
 weight = 20
 
 [[menu.main]]
-name = "标签"
-url = "/tags/"
+name = "Note"
+url = "/posts/"
 weight = 30
 
 [[menu.main]]
-name = "搜索"
-url = "/search/"
+name = "Chat"
+url = "/chat/"
 weight = 40
 
 [[menu.main]]
-name = "关于"
+name = "About"
 url = "/about/"
 weight = 50
 
@@ -70,11 +70,11 @@ indexBg = "/images/bg.svg"
 layout = "v2"
 
 [params.giscus]
-enable = false
-repo = ""
-repoId = ""
-category = "Comments"
-categoryId = ""
+enable = true
+repo = "WEBSEMIC/tensormz-blog"
+repoId = "R_kgDOWJkhHQ"
+category = "Announcements"
+categoryId = "DIC_kwDOWJkhHc4DM23b"
 mapping = "pathname"
 reactionsEnabled = 1
 inputPosition = "bottom"
