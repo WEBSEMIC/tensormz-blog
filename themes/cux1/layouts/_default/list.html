@@ -24,6 +24,6 @@
 		<a href="{{ .URL }}" rel="nofollow">加载更多</a>
 	</div>
 	{{- end }}
-	{{- partial "comments.html" . }}
+	{{- /* 栏目列表页不开放评论，评论只跟随文章（见 single.html） */}}
 </div>
 {{ end }}

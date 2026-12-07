@@ -2,7 +2,6 @@
 title: Collect
 description: 收集、整理、归档——值得留下的东西都放在这里
 image: /images/pages/tech.jpg
-comments: true
 ---
 
 看过的东西如果不留下一点痕迹，过三个月就像从没看过。这里像一只随手放东西的抽屉：读到的文章、用着顺手的工具、某句突然想到的话，先扔进来，等哪天需要了再翻。
