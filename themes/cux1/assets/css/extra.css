@@ -286,6 +286,39 @@ body.ui-v3 .right_foot { background: none !important; }
 #comments .cmt-body p { margin: 0 0 6px; font-size: 13px; line-height: 24px; color: #333; word-break: break-word; }
 #comments .cmt-body p:last-child { margin-bottom: 0; }
 
+/* 叠楼嵌套 */
+#comments .cmt-reply { margin-left: auto; font-size: 12px; color: #a7a7a7; }
+#comments .cmt-reply:hover { color: #cb3737; }
+#comments .cmt-children { list-style: none; margin: 16px 0 0; padding: 0 0 0 18px; border-left: 2px solid #f2f2f2; }
+#comments .cmt-children .cmt-item { padding-bottom: 16px; margin-bottom: 16px; }
+#comments .cmt-children .cmt-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+#comments .cmt-children .cmt-avatar { width: 30px; height: 30px; flex: 0 0 30px; font-size: 12px; }
+#comments .cmt-children .cmt-body { padding-left: 42px; }
+#comments .cmt-children .cmt-children .cmt-children .cmt-children { padding-left: 0; border-left: 0; }
+
+/* 回复提示条 */
+#comments .cmt-reply-bar {
+	display: flex; align-items: center; justify-content: space-between;
+	background: #f7f7f7; border-left: 3px solid #cb3737;
+	padding: 8px 12px; margin-bottom: 12px;
+	font-size: 12px; color: #777;
+}
+#comments .cmt-reply-bar[hidden] { display: none; }
+#comments .cmt-reply-bar b { color: #333; }
+#comments .cmt-reply-bar button {
+	background: none; border: 0; padding: 0 2px;
+	font-size: 16px; line-height: 1; color: #aaa; cursor: pointer;
+}
+#comments .cmt-reply-bar button:hover { color: #cb3737; }
+
+/* 打字粒子画布 */
+#comments .cmt-typing { position: relative; }
+#comments .cmt-canvas {
+	position: absolute; left: 0; top: 0;
+	width: 100%; height: 100%;
+	pointer-events: none;
+}
+
 #comments .cmt-form { margin-top: 10px; }
 #comments .cmt-field { margin: 0 0 12px; }
 #comments .cmt-form input[type="text"],
@@ -312,5 +345,7 @@ body.ui-v3 .right_foot { background: none !important; }
 #comments .cmt-foot button[disabled] { opacity: .55; cursor: default; }
 @media (max-width: 768px) {
 	#comments .cmt-body { padding-left: 0; }
+	#comments .cmt-children { padding-left: 10px; margin-top: 12px; }
+	#comments .cmt-children .cmt-body { padding-left: 0; }
 	#comments .cmt-foot button { width: 110px; }
 }

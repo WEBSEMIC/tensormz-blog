@@ -9,11 +9,18 @@
 	<ul class="cmt-list" id="cmt-list"><li class="cmt-empty">加载中…</li></ul>
 
 	<form class="cmt-form" id="cmt-form" novalidate>
-		<p class="cmt-field"><input id="cmt-name" type="text" maxlength="24" placeholder="昵称（必填，随便起）" required></p>
-		<p class="cmt-field"><textarea id="cmt-body" maxlength="1200" rows="5" placeholder="说点什么…（支持换行）" required></textarea></p>
+		<div class="cmt-reply-bar" id="cmt-reply-bar" hidden>
+			<span>回复 <b id="cmt-reply-name"></b></span>
+			<button type="button" id="cmt-reply-cancel" aria-label="取消回复">×</button>
+		</div>
+		<p class="cmt-field"><input id="cmt-name" type="text" maxlength="24" placeholder="昵称" required></p>
+		<div class="cmt-field cmt-typing">
+			<textarea id="cmt-body" maxlength="1200" rows="5" placeholder="说点什么…（支持换行）" required></textarea>
+			<canvas id="cmt-canvas" class="cmt-canvas" aria-hidden="true"></canvas>
+		</div>
 		<input id="cmt-hp" class="cmt-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 		<div class="cmt-foot">
-			<span class="cmt-tip" id="cmt-tip">无需注册登录，填个昵称就能发</span>
+			<span class="cmt-tip" id="cmt-tip"></span>
 			<button type="submit" id="cmt-submit">发表评论</button>
 		</div>
 	</form>
@@ -22,6 +29,7 @@
 (function () {
 	var root = document.getElementById('comments');
 	if (!root) return;
+
 	var api = root.getAttribute('data-api');
 	var page = root.getAttribute('data-page');
 	var list = document.getElementById('cmt-list');
@@ -32,9 +40,20 @@
 	var hpEl = document.getElementById('cmt-hp');
 	var tip = document.getElementById('cmt-tip');
 	var submit = document.getElementById('cmt-submit');
+	var replyBar = document.getElementById('cmt-reply-bar');
+	var replyName = document.getElementById('cmt-reply-name');
+	var replyCancel = document.getElementById('cmt-reply-cancel');
+
+	var replyTo = null;
+
+	function el(tag, cls) {
+		var n = document.createElement(tag);
+		if (cls) n.className = cls;
+		return n;
+	}
 
 	function setTip(text, bad) {
-		tip.textContent = text;
+		tip.textContent = text || '';
 		tip.className = 'cmt-tip' + (bad ? ' is-bad' : '');
 	}
 
@@ -45,41 +64,74 @@
 		return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 	}
 
-	function item(c) {
-		var li = document.createElement('li');
-		li.className = 'cmt-item';
+	function setReply(c) {
+		replyTo = c;
+		replyName.textContent = c.name;
+		replyBar.hidden = false;
+		bodyEl.focus();
+		if (bodyEl.setSelectionRange) {
+			try { bodyEl.setSelectionRange(bodyEl.value.length, bodyEl.value.length); } catch (err) {}
+		}
+	}
 
-		var head = document.createElement('div');
-		head.className = 'cmt-head';
+	function clearReply() {
+		replyTo = null;
+		replyBar.hidden = true;
+		replyName.textContent = '';
+	}
 
-		var av = document.createElement('span');
-		av.className = 'cmt-avatar';
+	function buildTree(items) {
+		var map = {};
+		var roots = [];
+		items.forEach(function (c) { c.children = []; map[c.id] = c; });
+		items.forEach(function (c) {
+			if (c.parent_id && map[c.parent_id]) map[c.parent_id].children.push(c);
+			else roots.push(c);
+		});
+		return roots;
+	}
+
+	function renderNode(c) {
+		var li = el('li', 'cmt-item');
+		li.setAttribute('data-id', c.id);
+
+		var head = el('div', 'cmt-head');
+
+		var av = el('span', 'cmt-avatar');
 		av.textContent = (c.name || '?').trim().charAt(0).toUpperCase();
 
-		var meta = document.createElement('span');
-		meta.className = 'cmt-meta';
-		var nm = document.createElement('b');
-		nm.className = 'cmt-name';
+		var meta = el('span', 'cmt-meta');
+		var nm = el('b', 'cmt-name');
 		nm.textContent = c.name;
-		var tm = document.createElement('time');
-		tm.className = 'cmt-time';
+		var tm = el('time', 'cmt-time');
 		tm.textContent = timeText(c.time);
 		meta.appendChild(nm);
 		meta.appendChild(tm);
 
+		var reply = el('a', 'cmt-reply');
+		reply.href = 'javascript:;';
+		reply.textContent = '回复';
+		reply.addEventListener('click', function () { setReply(c); });
+
 		head.appendChild(av);
 		head.appendChild(meta);
+		head.appendChild(reply);
 
-		var body = document.createElement('div');
-		body.className = 'cmt-body';
+		var body = el('div', 'cmt-body');
 		(c.body || '').split(/\n+/).forEach(function (line) {
-			var p = document.createElement('p');
+			var p = el('p');
 			p.textContent = line;
 			body.appendChild(p);
 		});
 
 		li.appendChild(head);
 		li.appendChild(body);
+
+		if (c.children && c.children.length) {
+			var sub = el('ul', 'cmt-children');
+			c.children.forEach(function (ch) { sub.appendChild(renderNode(ch)); });
+			li.appendChild(sub);
+		}
 		return li;
 	}
 
@@ -87,13 +139,12 @@
 		list.textContent = '';
 		count.textContent = items.length ? '（' + items.length + '）' : '';
 		if (!items.length) {
-			var li = document.createElement('li');
-			li.className = 'cmt-empty';
+			var li = el('li', 'cmt-empty');
 			li.textContent = '还没有评论，来说第一句。';
 			list.appendChild(li);
 			return;
 		}
-		items.forEach(function (c) { list.appendChild(item(c)); });
+		buildTree(items.slice()).forEach(function (c) { list.appendChild(renderNode(c)); });
 	}
 
 	function load() {
@@ -102,6 +153,8 @@
 			.then(function (d) { render(d && d.ok ? d.comments : []); })
 			.catch(function () { render([]); });
 	}
+
+	replyCancel.addEventListener('click', clearReply);
 
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
@@ -116,16 +169,23 @@
 		fetch(api + '?page=' + encodeURIComponent(page), {
 			method: 'POST',
 			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ name: name, body: body, hp: hpEl.value })
-		}).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); })
-			.then(function (res) {
-				if (res.d && res.d.ok) {
+			body: JSON.stringify({
+				name: name,
+				body: body,
+				hp: hpEl.value,
+				parent_id: replyTo ? replyTo.id : null
+			})
+		}).then(function (r) { return r.json(); })
+			.then(function (d) {
+				if (d && d.ok) {
 					bodyEl.value = '';
+					lastLen = 0;
+					clearReply();
 					setTip('已发表，谢谢留言', false);
 					try { localStorage.setItem('cmt_name', name); } catch (err) {}
 					load();
 				} else {
-					setTip((res.d && res.d.error) || '提交失败，稍后再试', true);
+					setTip((d && d.error) || '提交失败，稍后再试', true);
 				}
 			})
 			.catch(function () { setTip('网络异常，稍后再试', true); })
@@ -136,6 +196,126 @@
 		var saved = localStorage.getItem('cmt_name');
 		if (saved) nameEl.value = saved;
 	} catch (err) {}
+
+	/* ---------- 打字喷多彩粒子 ---------- */
+	var canvas = document.getElementById('cmt-canvas');
+	var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+	var particles = [];
+	var raf = null;
+	var mirror = document.createElement('div');
+	mirror.setAttribute('aria-hidden', 'true');
+	document.body.appendChild(mirror);
+
+	function fitCanvas() {
+		if (!ctx) return;
+		var w = bodyEl.clientWidth;
+		var h = bodyEl.clientHeight;
+		if (!w || !h) return;
+		var dpr = window.devicePixelRatio || 1;
+		canvas.width = Math.round(w * dpr);
+		canvas.height = Math.round(h * dpr);
+		canvas.style.width = w + 'px';
+		canvas.style.height = h + 'px';
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	}
+
+	function syncMirror() {
+		var cs = getComputedStyle(bodyEl);
+		mirror.style.cssText = [
+			'position:absolute', 'visibility:hidden', 'top:0', 'left:-9999px', 'z-index:-1',
+			'white-space:pre-wrap', 'word-wrap:break-word', 'overflow-wrap:break-word',
+			'box-sizing:border-box', 'margin:0', 'border:0', 'padding:0',
+			'width:' + (bodyEl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px',
+			'font-family:' + cs.fontFamily,
+			'font-size:' + cs.fontSize,
+			'font-weight:' + cs.fontWeight,
+			'line-height:' + cs.lineHeight,
+			'letter-spacing:' + cs.letterSpacing
+		].join(';');
+		return cs;
+	}
+
+	function caretPoint() {
+		if (document.activeElement !== bodyEl) return null;
+		var cs = syncMirror();
+		var pos = bodyEl.selectionStart || 0;
+		mirror.textContent = bodyEl.value.slice(0, pos);
+		var marker = document.createElement('span');
+		marker.textContent = '\u200b';
+		mirror.appendChild(marker);
+		var lh = parseFloat(cs.lineHeight) || 22;
+		return {
+			x: marker.offsetLeft + parseFloat(cs.paddingLeft),
+			y: marker.offsetTop + parseFloat(cs.paddingTop) + lh * 0.62
+		};
+	}
+
+	function burst(n) {
+		if (!ctx) return;
+		var p = caretPoint();
+		if (!p) return;
+		var now = performance.now();
+		for (var i = 0; i < n; i++) {
+			particles.push({
+				x: p.x,
+				y: p.y,
+				vx: (Math.random() - 0.5) * 4.6,
+				vy: -Math.random() * 3.4 - 0.6,
+				r: 2.2 + Math.random() * 3.0,
+				hue: Math.floor(Math.random() * 360),
+				birth: now,
+				ttl: 700 + Math.random() * 600
+			});
+		}
+		if (!raf) {
+			lastT = 0;
+			raf = requestAnimationFrame(tick);
+		}
+	}
+
+	var lastT = 0;
+
+	function tick(now) {
+		var dt = lastT ? Math.min(50, now - lastT) : 16.7;
+		lastT = now;
+		var k = dt / 16.7;
+
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		for (var i = particles.length - 1; i >= 0; i--) {
+			var p = particles[i];
+			p.vy += 0.085 * k;
+			p.vx *= Math.pow(0.988, k);
+			p.x += p.vx * k;
+			p.y += p.vy * k;
+			var t = 1 - (now - p.birth) / p.ttl;
+			if (t <= 0) { particles.splice(i, 1); continue; }
+			ctx.globalAlpha = Math.min(1, t * 1.1);
+			ctx.fillStyle = 'hsl(' + p.hue + ', 92%, 58%)';
+			ctx.beginPath();
+			ctx.arc(p.x, p.y, p.r * Math.max(0.35, t), 0, Math.PI * 2);
+			ctx.fill();
+		}
+		ctx.globalAlpha = 1;
+		if (particles.length) {
+			raf = requestAnimationFrame(tick);
+		} else {
+			raf = null;
+			lastT = 0;
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+		}
+	}
+
+	var lastLen = 0;
+	bodyEl.addEventListener('input', function () {
+		var grew = bodyEl.value.length > lastLen;
+		var delta = bodyEl.value.length - lastLen;
+		lastLen = bodyEl.value.length;
+		if (grew) burst(delta > 3 ? 20 : 12);
+	});
+	bodyEl.addEventListener('focus', fitCanvas);
+	window.addEventListener('resize', fitCanvas);
+	fitCanvas();
+	setTimeout(fitCanvas, 400);
 
 	load();
 })();

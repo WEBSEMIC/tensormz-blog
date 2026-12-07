@@ -37,13 +37,14 @@ async function hashIp(request) {
 export async function onRequestGet({ request, env }) {
   try {
     const { results } = await env.DB.prepare(
-      'SELECT id, name, body, created_at FROM comments WHERE page = ?1 ORDER BY id DESC LIMIT 200'
+      'SELECT id, parent_id, name, body, created_at FROM comments WHERE page = ?1 ORDER BY id ASC LIMIT 300'
     ).bind(pageKey(request)).all();
     return reply({
       ok: true,
       total: (results || []).length,
       comments: (results || []).map((r) => ({
         id: r.id,
+        parent_id: r.parent_id || null,
         name: r.name,
         body: r.body,
         time: stamp(r.created_at),
@@ -77,6 +78,21 @@ export async function onRequestPost({ request, env }) {
   try {
     const ipHash = await hashIp(request);
 
+    // 回复目标校验：必须存在且属于同一页面
+    let parentId = null;
+    if (data.parent_id !== undefined && data.parent_id !== null && data.parent_id !== '') {
+      parentId = Number(data.parent_id);
+      if (!Number.isInteger(parentId) || parentId <= 0) {
+        return reply({ ok: false, error: '回复的评论无效' }, 400);
+      }
+      const parent = await env.DB.prepare(
+        'SELECT id, page FROM comments WHERE id = ?1'
+      ).bind(parentId).first();
+      if (!parent || parent.page !== page) {
+        return reply({ ok: false, error: '回复的评论不存在' }, 400);
+      }
+    }
+
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS c FROM comments WHERE ip_hash = ?1 AND created_at > datetime('now','-10 minutes')"
     ).bind(ipHash).first();
@@ -90,16 +106,22 @@ export async function onRequestPost({ request, env }) {
     if (last) return reply({ ok: false, error: '两次评论至少间隔 30 秒' }, 429);
 
     const ins = await env.DB.prepare(
-      'INSERT INTO comments (page, name, body, ip_hash) VALUES (?1, ?2, ?3, ?4)'
-    ).bind(page, name, body, ipHash).run();
+      'INSERT INTO comments (page, name, body, ip_hash, parent_id) VALUES (?1, ?2, ?3, ?4, ?5)'
+    ).bind(page, name, body, ipHash, parentId).run();
 
     const row = await env.DB.prepare(
-      'SELECT id, name, body, created_at FROM comments WHERE id = ?1'
+      'SELECT id, parent_id, name, body, created_at FROM comments WHERE id = ?1'
     ).bind(ins.meta.last_row_id).first();
 
     return reply({
       ok: true,
-      comment: { id: row.id, name: row.name, body: row.body, time: stamp(row.created_at) },
+      comment: {
+        id: row.id,
+        parent_id: row.parent_id || null,
+        name: row.name,
+        body: row.body,
+        time: stamp(row.created_at),
+      },
     }, 201);
   } catch (e) {
     return reply({ ok: false, error: '保存失败，请稍后再试' }, 500);
