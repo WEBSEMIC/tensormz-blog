@@ -7,3 +7,5 @@ resources/
 # 本地临时文件
 .tmp/
 .cand/
+.cand3/
+.cand3_page.html
