@@ -7,15 +7,15 @@ settings:
     merge: true
 
 content:
-  - name: posts
-    label: 文章
+  - name: note
+    label: Note 笔记
     type: collection
-    path: content/posts
+    path: content/note
     filename: "{primary}.md"
     view:
       fields: [title, date, draft]
       primary: title
-      sort: [title, date]
+      sort: [date]
       default:
         sort: date
         order: desc
@@ -66,6 +66,103 @@ content:
         options:
           preserve: [hugo-shortcodes]
 
+  - name: collect
+    label: Collect 收藏
+    type: collection
+    path: content/collect
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布时间
+        type: date
+        options:
+          time: true
+      - name: draft
+        label: 存为草稿（勾选后不发布）
+        type: boolean
+        default: false
+      - name: postFormat
+        label: 卡片样式
+        type: select
+        default: default
+        options:
+          values:
+            - value: default
+              label: 标准
+            - value: chat
+              label: 心情
+            - value: image
+              label: 大图
+      - name: image
+        label: 封面图
+        type: image
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: comments
+        label: 允许评论
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: note_intro
+    label: 栏目介绍 · Note
+    type: file
+    path: content/note/_index.md
+    fields:
+      - name: title
+        label: 栏目名称
+        type: string
+        required: true
+      - name: description
+        label: 副标题
+        type: string
+      - name: image
+        label: 栏目配图
+        type: image
+      - name: body
+        label: 导语
+        type: rich-text
+
+  - name: collect_intro
+    label: 栏目介绍 · Collect
+    type: file
+    path: content/collect/_index.md
+    fields:
+      - name: title
+        label: 栏目名称
+        type: string
+        required: true
+      - name: description
+        label: 副标题
+        type: string
+      - name: image
+        label: 栏目配图
+        type: image
+      - name: body
+        label: 导语
+        type: rich-text
+
   - name: about
     label: 关于页
     type: file
@@ -91,50 +188,6 @@ content:
         label: 页面标题
         type: string
         required: true
-      - name: image
-        label: 页面配图
-        type: image
-      - name: comments
-        label: 允许评论
-        type: boolean
-      - name: body
-        label: 内容
-        type: rich-text
-
-  - name: collect
-    label: Collect 页
-    type: file
-    path: content/collect.md
-    fields:
-      - name: title
-        label: 页面标题
-        type: string
-        required: true
-      - name: description
-        label: 副标题
-        type: string
-      - name: image
-        label: 页面配图
-        type: image
-      - name: comments
-        label: 允许评论
-        type: boolean
-      - name: body
-        label: 内容
-        type: rich-text
-
-  - name: note
-    label: Note 页
-    type: file
-    path: content/note.md
-    fields:
-      - name: title
-        label: 页面标题
-        type: string
-        required: true
-      - name: description
-        label: 副标题
-        type: string
       - name: image
         label: 页面配图
         type: image

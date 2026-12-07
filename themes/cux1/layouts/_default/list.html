@@ -9,9 +9,14 @@
 			<p>{{ .Description }}</p>
 		</div>
 	</div>
+	{{- with .Content }}
+	<div class="wznrys section_intro">{{ . }}</div>
+	{{- end }}
 	<div class="posts-loop">
 		{{- range $pag.Pages }}
 		{{- partial "card.html" . }}
+		{{- else }}
+		<p class="posts-empty">这里还没有文章。</p>
 		{{- end }}
 	</div>
 	{{- with $pag.Next }}
@@ -19,5 +24,6 @@
 		<a href="{{ .URL }}" rel="nofollow">加载更多</a>
 	</div>
 	{{- end }}
+	{{- partial "comments.html" . }}
 </div>
 {{ end }}

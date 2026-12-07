@@ -3,7 +3,8 @@
    2. 页面资源中的第一张图
    3. front matter: images[0]
    4. 正文中第一张 <img src>
-   5. site.Params.defaultThumb（原主题的「默认缩略图」）
+   5. 所属栏目的封面图（栏目 _index.md 的 image）
+   6. site.Params.defaultThumb（原主题的「默认缩略图」）
 */ -}}
 {{- $img := "" -}}
 {{- with .Params.image }}{{ $img = . }}{{ end -}}
@@ -16,6 +17,9 @@
 {{- if not $img -}}
   {{- $re := `(?i)<img[^>]+?src=["']([^"']+)["']` -}}
   {{- with findRESubmatch $re .Content 1 }}{{ $img = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- with .CurrentSection }}{{ with .Params.image }}{{ $img = . }}{{ end }}{{ end -}}
 {{- end -}}
 {{- if not $img }}{{ $img = site.Params.defaultThumb }}{{ end -}}
 {{- return $img -}}

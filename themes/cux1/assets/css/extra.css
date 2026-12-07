@@ -349,3 +349,11 @@ body.ui-v3 .right_foot { background: none !important; }
 	#comments .cmt-children .cmt-body { padding-left: 0; }
 	#comments .cmt-foot button { width: 110px; }
 }
+
+/* ---------- 15. 栏目页（Note / Collect 列表） ---------- */
+.section_intro {
+	margin-bottom: 44px; padding-bottom: 30px;
+	border-bottom: 1px solid #f2f2f2;
+}
+.section_intro p { font-size: 13px; line-height: 26px; color: #444; }
+.posts-empty { font-size: 13px; color: #a7a7a7; padding: 6px 0 20px; }

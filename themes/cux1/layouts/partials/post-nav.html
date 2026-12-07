@@ -1,5 +1,5 @@
-{{- /* 上下篇导航仅用于文章区（content/posts），独立页面不显示 */ -}}
-{{- if eq .Section "posts" }}
+{{- /* 上下篇导航只在栏目内的文章之间显示，独立页面（About/Chat）不显示 */ -}}
+{{- if .Section }}
 {{- $prev := .NextInSection -}}
 {{- $next := .PrevInSection -}}
 {{- if or $prev $next }}

@@ -11,7 +11,7 @@ tags: ["随笔"]
 
 这个站点由 GitHub 仓库驱动，源码在 `WEBSEMIC/tensormz-blog`：
 
-- 写作：在 Pages CMS 后台新建文章，或直接改 `content/posts/` 下的 `.md`
+- 写作：在 Pages CMS 的「Note 笔记」里新建文章，或直接改 `content/note/` 下的 `.md`
 - 发布：保存即提交，GitHub Actions 自动构建，约一分钟线上更新
 - 回滚：在 GitHub 的历史记录里退回任一版本
 
