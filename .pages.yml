@@ -17,7 +17,7 @@ content:
         type: string
         required: true
       - name: date
-        label: 日期
+        label: 发布时间
         type: date
         required: true
         options:
@@ -44,3 +44,57 @@ content:
       - name: body
         label: 正文
         type: rich-text
+
+  - name: about
+    label: 关于页
+    type: file
+    path: content/about.md
+    fields:
+      - name: title
+        label: 页面标题
+        type: string
+        required: true
+      - name: body
+        label: 内容
+        type: rich-text
+
+  - name: settings
+    label: 站点设置
+    type: file
+    path: hugo.toml
+    format: toml
+    fields:
+      - name: title
+        label: 站点名称
+        type: string
+        required: true
+      - name: params
+        label: 首页名片
+        type: object
+        fields:
+          - name: authorName
+            label: 昵称
+            type: string
+          - name: authorBio
+            label: 简介（支持 HTML）
+            type: string
+          - name: authorLocation
+            label: 位置
+            type: string
+          - name: avatar
+            label: 头像
+            type: image
+          - name: indexBg
+            label: 背景图
+            type: image
+          - name: layout
+            label: 版式
+            type: select
+            options:
+              values:
+                - value: v1
+                  label: v1 四六分栏
+                - value: v2
+                  label: v2 五五分栏
+                - value: v3
+                  label: v3 隐藏左屏
